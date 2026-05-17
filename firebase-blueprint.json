@@ -1,0 +1,23 @@
+{
+  "entities": {
+    "Assignment": {
+      "title": "Assignment",
+      "description": "Linking a truck to a badge",
+      "type": "object",
+      "properties": {
+        "truckNumber": { "type": "string" },
+        "truckLetters": { "type": "string" },
+        "truckId": { "type": "string" },
+        "badgeNumber": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["truckNumber", "truckLetters", "truckId", "badgeNumber", "createdAt"]
+    }
+  },
+  "firestore": {
+    "assignments/{assignmentId}": {
+      "schema": "Assignment",
+      "description": "Collection of truck-badge assignments"
+    }
+  }
+}

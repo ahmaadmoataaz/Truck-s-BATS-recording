@@ -1,0 +1,23 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if true; // In a real app we'd restrict this, but for this internal tool it's shared.
+    }
+    
+    function isValidAssignment(data) {
+      return data.truckNumber is string && data.truckNumber.size() > 0 &&
+             data.truckLetters is string && data.truckLetters.size() == 3 &&
+             data.badgeNumber is string && data.badgeNumber.size() > 0 &&
+             data.truckId is string &&
+             data.createdAt is timestamp;
+    }
+
+    match /assignments/{assignmentId} {
+      allow read: if true;
+      allow create: if isValidAssignment(request.resource.data);
+      allow update: if true;
+      allow delete: if true;
+    }
+  }
+}
